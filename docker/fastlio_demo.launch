@@ -1,0 +1,17 @@
+<launch>
+    <!-- FAST-LIO2 baseline, Livox Avia config, headless. blind lowered from avia.yaml's 4 m to 0.5 m
+         because degenerate_seq_02 is a narrow indoor corridor (most returns are < 4 m). -->
+    <arg name="blind" default="0.5" />
+    <arg name="out_dir" default="" />
+    <rosparam command="load" file="$(find fast_lio)/config/avia.yaml" />
+    <param name="preprocess/blind" type="double" value="$(arg blind)" />
+    <param name="pcd_save/pcd_save_en" type="bool" value="false" />
+    <param name="feature_extract_enable" type="bool" value="0"/>
+    <param name="point_filter_num" type="int" value="3"/>
+    <param name="max_iteration" type="int" value="3" />
+    <param name="filter_size_surf" type="double" value="0.5" />
+    <param name="filter_size_map" type="double" value="0.5" />
+    <param name="cube_side_length" type="double" value="1000" />
+    <param name="runtime_pos_log_enable" type="bool" value="0" />
+    <node pkg="fast_lio" type="fastlio_mapping" name="laserMapping" output="screen" required="true"/>
+</launch>
